@@ -1,23 +1,47 @@
 version: 2
+
+# One grouped pull request per ecosystem per month, at most one open at a time, minor and patch
+# only. Major upgrades are done by hand; vulnerable dependencies still get an immediate pull
+# request from Dependabot security updates (repository setting), which this file does not limit.
 updates:
   # Python dependencies (hash-pinned in requirements*.txt, compiled from *.in)
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    groups:
+      python:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     labels: ["dependencies", "security"]
 
   # GitHub Actions used by the CI workflow
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     labels: ["dependencies", "ci"]
 
   # Base image of the SOAR container
   - package-ecosystem: "docker"
     directory: "/deploy"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    groups:
+      base-images:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     labels: ["dependencies", "docker"]
